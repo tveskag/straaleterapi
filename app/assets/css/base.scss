@@ -5,3 +5,55 @@ body {
   line-height: 1.5;
   font-weight: 300;
 }
+
+a {
+  outline-color: var(--base-color);
+}
+
+a:link {
+  //color: var(--text-color);
+}
+
+a:visited {
+  //color: var(--text-visited);
+}
+
+a:focus {
+  text-decoration: none;
+  //background: var(--text-focus);
+}
+
+a:hover {
+  text-decoration: none;
+  //background: var(--text-hover);
+}
+
+a:active {
+  //background: var(--base-color);
+  //color: var(--text-active);
+}
+
+nav {
+  a {
+    outline-color: var(--base-color);
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  a:link {
+    color: var(--text-color);
+  }
+
+  a:focus {
+    //background: var(--text-focus);
+  }
+
+  a:hover {
+    //background: var(--text-hover);
+  }
+
+  a:active {
+    //background: var(--base-color);
+    //color: var(--text-active);
+  }
+}

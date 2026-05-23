@@ -5,6 +5,9 @@
 .nav-item {
 
 }
+.active > * {
+  color: var(--base-color);
+}
 </style>
 
 <template>
@@ -12,9 +15,16 @@
     <a id="logo" href="/"></a>
     <nav class="nav-wrapper col">
       <template v-for="nav in navs">
+        <span v-if="nav.active"> > </span>
         <div class="nav-item">
-          <NuxtLink :to="nav.path">{{ nav.title }}</NuxtLink>
-          <template v-if="nav.children">
+          <div
+            :class="nav.active ? 'active' : ''"
+          >
+            <NuxtLink :to="nav.path">
+              {{ nav.title }}
+            </NuxtLink>
+          </div>
+          <template v-if="nav.children && nav.active">
             <AsideNav :navs="nav.children" />
           </template>
         </div>
@@ -30,7 +40,8 @@ type NavigationItem = {
   children?: NavigationItem,
 }
 defineProps<{
-  navs: NavigationItem[] 
+  navs: NavigationItem[],
+  levels?: number,
 }>()
 </script>
 

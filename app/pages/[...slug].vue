@@ -29,7 +29,7 @@ const { data: navigation } = await useAsyncData(
 
 
 const getNavs = (path: string) => {
-  const aside_val = makeNavLogic(findPageChildren(navigation.value, first));
+  const aside_val = decorateActive(makeNavLogic(findPageChildren(navigation.value, first)), route.path);
   const breadcrumbs_val = findPageBreadcrumb(makeNavLogic(navigation.value), `${route.path}/`);
   return {aside_val, breadcrumbs_val}
 }

@@ -23,6 +23,7 @@ const collections = [
 type NavigationItem = {
   title: string,
   path: string,
+  active?: boolean,
   children?: NavigationItem[],
 }
 
@@ -48,6 +49,19 @@ export const makeNavLogic = (navi: NavigationItem[]): NavigationItem[] => {
     }
   })
 }
+export const decorateActive = (navi: NavigationItem[], path: string): NavigationItem[] => {
+  return navi.map(nav => {
+    const regex = new RegExp(`${nav.path}(/[-a-zA-Z0-9%_\\~]*)?`);
+    const active = regex.test(path);
+    if (hasChildren(nav)) {
+      const children = decorateActive(nav.children, path);
+      return {...nav, children, active};
+    } else {
+      return {...nav, active};
+    }
+  })
+}
+
 function hasChildren<T extends {children?: T[]}>(nav: T): nav is (T & {children: Array<T>}) {
   return "children" in nav && nav.children !== undefined && nav.children.length > 0;  
 } 

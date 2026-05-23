@@ -1,13 +1,10 @@
 <style scoped lang="scss">
-  @use '~/assets/css/colors';
-  @use '~/assets/css/util';
-
   footer {
-    background: colors.$blue;
-    color: colors.$white;
+    background: var(--base-color);
     font-family: 'DM Sans', sans-serif;
+    color: var(--text-color-dark);
     a {
-      color: colors.$white;
+      color: var(--text-color-dark);
     }
     span {
       margin: 0.2rem 0;

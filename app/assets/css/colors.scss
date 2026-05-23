@@ -1,2 +1,16 @@
 $blue: #21557f;
 $white: #ffffff;
+$text-black: #010101;
+$focus: #bae498;
+$hover: #cdfeaa;
+
+:root {
+  --base-color:     #{$blue};
+  --text-color:     #{$text-black};
+  --text-active:    #{$white};
+  --text-visited:   #{$blue};
+  --text-focus:     #{$focus};
+  --text-hover:     #{$hover};
+
+  --text-color-dark:  #{$white};
+}
