@@ -1,17 +1,12 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineCollection, defineContentConfig, property } from '@nuxt/content'
+import { z } from 'zod/v4'
+import { StandardSchemaV1 } from 'zod/v4/core/standard-schema.cjs'
 
 const contentSchema = z.object({
   title: z.string(),
 })
-const newsSchema = z.object({
-  title: z.string(),
-  date: z.date(),
-})
-const publicationSchema = z.object({
-  authors: z.array(z.string()),
-  url: z.string(),
-  date: z.date(),
-})
+
+const inheritSchema = (component: string) => property(z.object({})).inherit(`app/components/${component}`)
 
 const contentIndex = [
   //{columns: ['navOrder'], unique: true}
@@ -19,16 +14,20 @@ const contentIndex = [
 const newsIndex = [
   {columns: ['date']}
 ]
+const peopleIndex = [
+  {columns: ['id']}
+]
 const publicationIndex = [
   {columns: ['date']}
 ]
 
-const createPageCollection = (source: {
+const createCollection = (type: 'data' | 'page') => (schema: StandardSchemaV1) => (source: {
   include: string,
   prefix?: string,
   exclude?: string[]
 }) => defineCollection({
-    type: 'page',
+    type,
+    schema,
     source,
     /*
     source: {
@@ -40,55 +39,59 @@ const createPageCollection = (source: {
     },
     */
   })
+const createPageCollection = createCollection('page')
 
 export default defineContentConfig({
   collections: {
     dccc: {
-      schema: contentSchema,
       indexes: contentIndex,
-      ...createPageCollection({
+      ...createPageCollection(contentSchema)({
         include: 'dccc/**/*.md',
         prefix: '/',
       }), 
     },
     dccc_en: {
-      schema: contentSchema,
       indexes: contentIndex,
-      ...createPageCollection({
+      ...createPageCollection(contentSchema)({
         include: 'dccc-en/**/*.md',
         prefix: '/en',
       }), 
     },
     aim: {
-      schema: contentSchema,
       indexes: contentIndex,
-      ...createPageCollection({
+      ...createPageCollection(contentSchema)({
         include: 'aim/**/*.md',
         prefix: '/aim',
       }), 
     },
     aim_en: {
-      schema: contentSchema,
       indexes: contentIndex,
-      ...createPageCollection({
+      ...createPageCollection(contentSchema)({
         include: 'aim-en/**/*.md',
         prefix: '/aim/en',
       }), 
     },
+    cms: {
+      ...createCollection('data')(inheritSchema('Footer.vue'))({
+        include: 'db/cms/*.yml',
+      })
+    },
     news: {
-      schema: newsSchema,
       indexes: newsIndex,
-      ...createPageCollection({
+      ...createCollection('data')(inheritSchema('News.vue'))({
         include: 'db/news/*.md',
-        prefix: "/",
+      })
+    },
+    people: {
+      indexes: peopleIndex,
+      ...createCollection('data')(inheritSchema('Person.vue'))({
+        include: 'db/people/*.md',
       })
     },
     publications: {
-      schema: publicationSchema,
       indexes: publicationIndex,
-      ...createPageCollection({
+      ...createCollection('data')(inheritSchema('Publication.vue'))({
         include: 'db/publications/*.md',
-        prefix: "/",
       })
     },
   }

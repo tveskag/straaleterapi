@@ -4,13 +4,31 @@ $text-black: #010101;
 $focus: #bae498;
 $hover: #cdfeaa;
 
-:root {
-  --base-color:     #{$blue};
-  --text-color:     #{$text-black};
-  --text-active:    #{$white};
-  --text-visited:   #{$blue};
-  --text-focus:     #{$focus};
-  --text-hover:     #{$hover};
+$red: #861626;
+$red-hover: #c8d1e3;
 
-  --text-color-dark:  #{$white};
+@scope (.aim, .aim_en) {
+  :scope {
+    --base-color:     #{$red};
+    --text-color:     #{$text-black};
+    --text-active:    #{$white};
+    --text-visited:   #{$red};
+    --text-focus:     #{$red-hover};
+    --text-hover:     #{$red-hover};
+
+    --text-color-dark:  #{$white};
+  }
+}
+
+@scope (.dccc, .dccc_en) {
+  :scope {
+    --base-color:     #{$blue};
+    --text-color:     #{$text-black};
+    --text-active:    #{$white};
+    --text-visited:   #{$blue};
+    --text-focus:     #{$hover};
+    --text-hover:     #{$hover};
+
+    --text-color-dark:  #{$white};
+  }
 }

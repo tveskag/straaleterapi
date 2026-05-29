@@ -1,7 +1,7 @@
-const collections = [
+export const collections = [
   {
     name: "aim_en",
-    prefix: "/en/aim",
+    prefix: "/aim/en",
     lang: "en",
   },
   {
@@ -20,12 +20,6 @@ const collections = [
     lang: "dk",
   }
 ];
-type NavigationItem = {
-  title: string,
-  path: string,
-  active?: boolean,
-  children?: NavigationItem[],
-}
 
 export const getCollection = (path: string) => {
   for (const {name, prefix, lang} of collections) {

@@ -1,29 +1,36 @@
 <style scoped lang="scss">
-a {
+nav a {
   text-decoration: none;
   color: var(--base-color);
+  font-size: 0.8rem;
+  letter-spacing: 0;
 }
-a:visited {
-  color: var(--base-color);
+.final {
+  color: var(--text-color);
+}
+.line {
+  align-items: center;
+}
+.caret {
+  margin: 0 0.6rem;
+  &::before {
+    content: "›";
+    font-size: 1.2rem;
+  } 
 }
 </style>
 
 <template>
-  <div class="row" v-if="final">
+  <nav class="row line" v-if="final">
     <template v-for="nav in list">
       <NuxtLink :to="nav.path">{{ nav.title }}</NuxtLink>
-      <span> > </span>
+      <span class="caret"></span>
     </template>
-    <span> {{ final.title }} </span>
-  </div>
+    <a class="final"> {{ final.title }} </a>
+  </nav>
 </template>
 
 <script setup lang="ts">
-type NavigationItem = {
-  title: string,
-  path: string,
-  children?: NavigationItem,
-}
 const props = defineProps<{
   crumbs: NavigationItem[],
 }>()

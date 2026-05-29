@@ -1,8 +1,8 @@
-<style lang="scss">
+<style scoped lang="scss">
 a {
   text-decoration: none;
 }
-a:link {
+a {
   color: var(--text-color);
 }
 .active > a {
@@ -17,13 +17,13 @@ a:link {
 
 <template>
 <div class="language-selector col">
-  <div :class="lang === 'dk' ? 'active' : ''">
-    <NuxtLink to="/velkommen">
+  <div :class="{'active': collection.lang === 'dk'}">
+    <NuxtLink :to="name.startsWith('dccc') ? '/velkommen' : '/aim/velkommen'">
       <span>DK</span>
     </NuxtLink>
   </div>
-  <div :class="lang === 'en' ? 'active' : ''">
-    <NuxtLink to="/en/welcome">
+  <div :class="{'active': collection.lang === 'en'}">
+    <NuxtLink :to="name.startsWith('dccc') ? '/en/welcome' : '/aim/en/welcome'">
       <span>EN</span>
     </NuxtLink>
   </div>
@@ -36,10 +36,13 @@ a:link {
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  lang: string,
-}>()
- // Take language option from first part of url path ....dk/{en}/...
- // Take dark option from preferred browser setting
+const route = useRoute();
+const collection = useCollection(route.path);
+const name = computed(() => collection.value.name)
+
+watch(route, val => {
+  const collect = getCollection(route.path)
+  collection.value = collect;
+}, {deep: true, immediate: true})
 </script>
 

@@ -6,16 +6,116 @@ body {
   font-weight: 300;
 }
 
+// Content style
+
+section {
+  h1 {
+    text-transform: uppercase;
+    color: var(--base-color);
+    font-weight: 400;
+  }
+
+  h2 {
+    text-transform: uppercase;
+    color: var(--base-color);
+    font-weight: 400;
+  }
+
+  h3 {
+    margin-top: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: var(--base-color);
+    font-weight: 600;
+  }
+
+  p {
+    text-align: justify;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text-color);
+    letter-spacing: 0.05rem;
+  }
+  img {
+    display: block;
+    margin: 2rem auto;
+    width: 50vw;
+    &.full-size {
+      width: 100%;
+    }
+  }
+
+
+  figcaption {
+    width: 90%;
+    > * {
+      text-align: center;
+    }
+  }
+
+  .task-list-item::marker {
+    content: "";
+  }
+  .contains-task-list {
+    padding-left: 15px;
+  }
+
+  code {
+    background: rgb(from var(--base-color) r g b / 0.1);
+    padding: 0.2rem;
+  }
+
+  pre {
+    background: rgb(from var(--base-color) r g b / 0.1);
+    padding: 1rem;
+    code {
+      background: unset;
+      padding: 0;
+    }
+  }
+
+  blockquote {
+    border-left: solid var(--base-color) 0.2rem;
+    padding: 0 1rem;
+    p {
+      color: rgb(from var(--text-color) r g b / 0.7);
+    }
+  }
+
+  table {
+    display: table;
+    margin: 1rem auto;
+    border-spacing: 0;
+    border-collapse: collapse;
+    th {
+      background: rgb(from var(--base-color) r g b / 0.1);
+      padding: .4rem .6rem;
+      border: solid var(--text-color) 1px;
+    }
+    td {
+      padding: .3rem .6rem;
+      border: solid var(--text-color) 1px;
+    }
+  }
+
+  hr {
+    color: rgb(from var(--base-color) r g b / 0.3);
+  }
+}
+
 a {
   outline-color: var(--base-color);
+  text-decoration: none;
+  color: var(--base-color);
 }
 
 a:link {
-  //color: var(--text-color);
+  color: var(--base-color);
 }
 
 a:visited {
-  //color: var(--text-visited);
+  color: var(--text-visited);
 }
 
 a:focus {
@@ -34,10 +134,16 @@ a:active {
 }
 
 nav {
-  a {
+  a, span {
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
     outline-color: var(--base-color);
     color: var(--text-color);
     text-decoration: none;
+  }
+
+  a:visited {
+    color: var(--text-color);
   }
 
   a:link {

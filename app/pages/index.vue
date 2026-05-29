@@ -1,6 +1,6 @@
 <template >
   <div>
-    <SplashPage />
+    <SplashPage :lang="'dk'" />
   </div>
 </template>
 

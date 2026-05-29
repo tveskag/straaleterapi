@@ -1,0 +1,18 @@
+
+.background-frame {
+  background-image:
+    conic-gradient(from 0.75turn at 100% 95%, var(--base-color) 0deg, transparent 0.7%, var(--base-color) 360deg, transparent 100%),
+    conic-gradient(from 0.25turn at 0% 5%, var(--base-color) 0deg, transparent 0.7%, var(--base-color) 360deg, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+.background-bottom {
+  background-image:
+    conic-gradient(from 0.75turn at 100% 100%, var(--base-color) 0deg, transparent 0.7%, rgba(0, 0, 0, 0) 360deg, transparent 100%);
+  background-repeat: no-repeat;
+}
+.background-top {
+  background-image:
+    linear-gradient(180deg, var(--base-color) 0%, rgba(0, 0, 0, 0) 1rem, rgba(0, 0, 0, 0) 100%);
+  background-repeat: no-repeat;
+}

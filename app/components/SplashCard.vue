@@ -42,7 +42,7 @@
 </style>
 
 <template>
-  <NuxtLink :to="card.url">
+  <NuxtLink :to="card.path">
     <div class="card" :style="{ '--bg': `url(${card.image})` }">
       <!-- Background image layer -->
       <div class="background">
@@ -63,7 +63,7 @@
       <!-- </div> -->
 
       <!-- Hover line accent -->
-      <div class="card__line" :style="{ background: card.accent }" />
+      <!-- <div class="card__line" :style="{ background: card.accent }" /> -->
     </div>
   </NuxtLink>
 </template>

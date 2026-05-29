@@ -9,10 +9,6 @@
 /* ── Cards grid ── */
 .card-holder {
   height: 100vh;
-  background-image:
-    conic-gradient(from 0.75turn at 100% 95%, #21557f 0deg, transparent 0.7%, #21557f 360deg, transparent 100%),
-    conic-gradient(from 0.25turn at 0% 5%, #21557f 0deg, transparent 0.7%, #21557f 360deg, transparent 100%);
-  background-repeat: no-repeat;
   //justify-content: space-around;
   //transition: all 0.3s;
   user-select: none;
@@ -30,30 +26,31 @@
 </style>
 
 <template>
-  <main class="row center card-holder">
+  <main class="row center card-holder background-frame">
     <template
       v-for="(card, i) in cards"
       :key="card.id"
     >
-      <Card :card="card" />
+      <SplashCard :card="card" />
     </template>
   </main>
 </template>
 
-<script setup>
-const hovered = ref(null)
-
+<script setup lang="ts">
+const props = defineProps<{
+  lang: string,
+}>()
 const cards = [
   {
     id: 'aim',
     title: 'AIM@CANCER',
-    path: 'aim',
+    path: `/aim/${props.lang === 'dk' ? 'velkommen' : 'en/welcome'}`,
     image: '/aim.jpg',
   },
   {
     id: 'dccc',
     title: 'DCCC-RT',
-    path: 'dccc',
+    path: `/${props.lang === 'dk' ? 'velkommen' : 'en/welcome'}`,
     image: '/dccc.jpg',
   },
 ]

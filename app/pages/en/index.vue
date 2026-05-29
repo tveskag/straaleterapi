@@ -1,5 +1,5 @@
 <template >
-  <SplashPage />
+  <SplashPage lang="en" />
 </template>
 
 <script setup lang="ts">
